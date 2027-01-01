@@ -2,6 +2,7 @@
    trang: mỗi trang giáo trình có gì (t: tên, y: các ý theo thứ tự từ trên xuống, q: câu trích ngắn nếu có)
    chuDe: "đề hỏi gì → mở trang nào" (t: chủ đề, k: từ khóa đề hay dùng, p: trang, y: ý phải có, m: mức hay gặp, v: video) */
 CN.traCuu("c1", {
+  goiY: ["ba phát kiến vĩ đại", "hạn chế của CNXH không tưởng", "đối tượng nghiên cứu", "vì sao Liên Xô sụp đổ", "đóng góp của Đảng qua 40 năm đổi mới"],
   trang: {
     11: { t: "Mục tiêu chương · Hai nghĩa của CNXHKH (bắt đầu)", y: ["Mục tiêu về kiến thức, kỹ năng, tư tưởng", "Mục I bắt đầu: CNXHKH được hiểu theo hai nghĩa"] },
     12: { t: "Nghĩa rộng, nghĩa hẹp · Điều kiện kinh tế - xã hội (bắt đầu)", y: ["Nghĩa rộng: là chủ nghĩa Mác - Lênin", "Nghĩa hẹp: một trong ba bộ phận hợp thành", "Chống Đuyrinh gồm ba phần; ba nguồn gốc theo Lênin", "Những năm 40 thế kỷ XIX: cách mạng công nghiệp, nền đại công nghiệp"], q: "Theo nghĩa hẹp, chủ nghĩa xã hội khoa học là một trong ba bộ phận hợp thành chủ nghĩa Mác - Lênin." },

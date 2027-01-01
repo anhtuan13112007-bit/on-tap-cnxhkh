@@ -4,17 +4,17 @@ Web tự học môn Chủ nghĩa xã hội khoa học, soạn theo hướng dẫ
 
 **Xem web:** https://anhtuan13112007-bit.github.io/on-tap-cnxhkh/
 
-| Chương | Trang giáo trình | Bài giảng | Trắc nghiệm | Đề tự luận |
-|---|---|---|---|---|
-| 1. Nhập môn CNXHKH | 11–47 | 15 bài | 43 câu | 1 đề (10 điểm) |
-| 2 – 7 | | chưa làm | | |
+| Chương | Trang giáo trình | Bài giảng | Trắc nghiệm | Đề tự luận | Video giải đề |
+|---|---|---|---|---|---|
+| 1. Nhập môn CNXHKH | 11–47 | 15 bài | 43 câu | 1 đề (10 điểm) | 7 video, 15 phút |
+| 2 – 7 | | chưa làm | | | |
 
 ## Web có gì
 
 - **Ô tra cứu** (phím `/`): dán câu hỏi của đề, web chỉ ra số trang cần mở, ý phải có và mức độ cần viết. Gõ số trang để xem trang đó có gì.
 - **Bài giảng**: ví dụ đời sống → lý thuyết giáo trình → cách vận dụng khi thi → câu hỏi dừng hình. Khung bên phải tự chuyển theo trang giáo trình đang giảng.
 - **Trắc nghiệm**: có lời giải và số trang đối chiếu; câu sai được giữ lại để luyện.
-- **Đề tự luận**: tính giờ, thang điểm để tự chấm, bài viết mẫu.
+- **Đề tự luận**: tính giờ, thang điểm để tự chấm, bài viết mẫu và **video giải từng ý**: đọc đề → thử trả lời → mở trang → viết bài kèm điểm → soát lỗi.
 - **Bảng tra để in** (`#/c1/in`): mang vào phòng thi.
 
 Bài làm và tiến độ lưu trong trình duyệt của máy đang dùng.
@@ -33,10 +33,12 @@ data/cN/video-*.js       lời giảng và slide
 data/cN/am-thanh.js      thời lượng giọng đọc (máy tự sinh)
 data/cN/trac-nghiem.js   câu hỏi (đáp án đúng đặt đầu, web tự xáo)
 data/cN/tu-luan.js       đề, thang điểm, bài mẫu
+data/cN/giai.js          video giải, mỗi ý một video
 data/cN/thu-tra-cuu.json câu hỏi thử để kiểm tra ô tra cứu
 audio/cN/                giọng đọc mp3
 tools/chuyen_md.py       .md → .tex + dữ liệu local/
 tools/tao_giong.py       thu giọng (edge-tts)
+tools/ocr.ps1, doi-chieu-ocr.py   đối chiếu bản chép với ảnh bằng OCR của Windows
 tools/kiem-tra.mjs       kiểm tra dữ liệu
 tools/kiem-tra-web.mjs   kiểm tra web bằng Chrome, máy tính và điện thoại
 ```

@@ -64,9 +64,11 @@
     return `<div class="kq ${mo1 ? "dau" : ""}"><div class="kq-t"><b>${C.esc(x.t)}</b><span class="the">Ch. ${C.ch(e.c).so}</span></div><div class="kq-p"><span>Mở giáo trình:</span>${C.nutTrang(e.c, x.p)}</div>
       <p>${C.esc(x.y)}</p>${v ? `<a href="#/${e.c}/bai/${x.v}" data-dong>▶ Nghe giảng: ${C.esc(v)}</a>` : ""}</div>`;
   }
+  // gợi ý lấy từ goiY của từng chương, càng nhiều chương thì mỗi chương góp càng ít
+  const goiY = () => { const a = C.ds.filter((x) => x.co).map((x) => C.kho[x.id].tra.goiY || []), n = Math.max(1, Math.ceil(5 / a.length)); return a.flatMap((x) => x.slice(0, n)); };
   C.gan = function (hop, tuDong) { // gắn ô tra cứu vào một khung
     hop.innerHTML = `<div class="o-tim"><input type="search" placeholder="Dán câu hỏi trong đề, gõ từ khóa hoặc số trang…" aria-label="Nội dung cần tra" autocomplete="off"></div>
-      <div class="goi-y">${["ba phát kiến vĩ đại", "hạn chế của CNXH không tưởng", "đối tượng nghiên cứu", "vì sao Liên Xô sụp đổ", "đóng góp của Đảng qua 40 năm đổi mới"].map((g) => `<button type="button" data-g="${g}">${g}</button>`).join("")}</div><div class="kq-ds" aria-live="polite"></div>`;
+      <div class="goi-y">${goiY().map((g) => `<button type="button" data-g="${g}">${g}</button>`).join("")}</div><div class="kq-ds" aria-live="polite"></div>`;
     const o = hop.querySelector("input"), ds = hop.querySelector(".kq-ds");
     const ve = () => {
       const q = o.value.trim(); hop.classList.toggle("co-kq", !!q);

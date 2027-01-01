@@ -1,13 +1,14 @@
-/* Lõi: kho dữ liệu + hàm dùng chung. Các file trong data/ gọi CN.video / CN.traCuu / CN.tracNghiem / CN.tuLuan / CN.amThanh */
+/* Lõi: kho dữ liệu + hàm dùng chung. Các file trong data/ gọi CN.video / CN.traCuu / CN.tracNghiem / CN.tuLuan / CN.giaiDe / CN.amThanh */
 window.CN = (function () {
   const C = { ds: [], kho: {}, cucBo: {} };
-  const k = (c) => (C.kho[c] = C.kho[c] || { video: [], am: {} });
+  const k = (c) => (C.kho[c] = C.kho[c] || { video: [], giai: [], am: {} });
   C.khoaHoc = (a) => { C.ds = a; };
   C.video = (c, a) => k(c).video.push(...a);
   C.amThanh = (c, o) => { k(c).am = o; };
   C.traCuu = (c, o) => { k(c).tra = o; };
   C.tracNghiem = (c, o) => { k(c).tn = o; };
   C.tuLuan = (c, o) => { k(c).tl = o; };
+  C.giaiDe = (c, a) => { k(c).giai = a; };
   C.local = (c, o) => { C.cucBo[c] = o; document.dispatchEvent(new Event("cn-local")); };
   C.ch = (c) => C.ds.find((x) => x.id === c);
   C.esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));

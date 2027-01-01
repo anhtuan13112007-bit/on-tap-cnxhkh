@@ -1,7 +1,7 @@
 /* Trình phát bài giảng: slide + giọng thu sẵn (mp3 từng bước) + phụ đề + khung trang giáo trình chạy theo */
 (function () {
   const C = window.CN;
-  const LOAI = { "doi-song": "Ví dụ đời sống", "ly-thuyet": "Lý thuyết giáo trình", "van-dung": "Cách vận dụng khi thi", hoi: "Câu hỏi dừng hình" };
+  const LOAI = { "doi-song": "Ví dụ đời sống", "ly-thuyet": "Lý thuyết giáo trình", "van-dung": "Cách vận dụng khi thi", hoi: "Câu hỏi dừng hình", "doc-de": "Đọc đề", "mo-trang": "Mở trang", "viet-bai": "Viết bài", soat: "Soát lỗi" };
   C.LOAI = LOAI;
   C.phang = function (c, v) {
     if (v._f) return v._f;
@@ -58,6 +58,8 @@
     function het() { if (!song()) return; if (b[i].x.hoi) { const g = slide.querySelector(".gt"); cho = true; phat = false; nut(); pd.textContent = g.hidden ? "Chọn một đáp án để xem giải thích." : ""; return; } den(i + 1, 0, true); }
     function ketThuc() {
       phat = false; xong = true; cho = false; au.pause(); nut(); capNhat(); const da = C.doc("da-xem", {}); da[c + ":" + v.id] = 1; C.ghi("da-xem", da); C.ghi(khoa, null);
+      if (v.y) { const ds = C.kho[c].giai, sau = ds[ds.indexOf(v) + 1], y = C.yDe(c, v.y);
+        slide.innerHTML = `<div class="nd het"><h3>Giờ đến lượt bạn</h3><p>Đóng video, tự viết lại ý ${v.y} trong ${y.phut} phút rồi chấm theo thang điểm.</p><p><a class="chinh" href="#/${c}/tu-luan/${v.y}">Viết và tự chấm ý ${v.y}</a>${sau ? ` <a class="phu" href="#/${c}/giai/${sau.y}">Video ý ${sau.y} ▶</a>` : ""}</p></div>`; pd.textContent = ""; return; }
       const ds = C.kho[c].video, sau = ds[ds.indexOf(v) + 1];
       slide.innerHTML = `<div class="nd het"><h3>Xong bài: ${C.esc(v.t)}</h3><p>Trước khi đi tiếp, hãy thử nói lại ba ý chính mà không nhìn màn hình.</p><p>${sau ? `<a class="chinh" href="#/${c}/bai/${sau.id}">Bài tiếp theo: ${C.esc(sau.t)} ▶</a>` : `<a class="chinh" href="#/${c}/trac-nghiem">Làm trắc nghiệm cả chương ▶</a>`}</p></div>`; pd.textContent = "";
     }
