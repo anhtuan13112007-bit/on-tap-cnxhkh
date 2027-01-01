@@ -1,0 +1,7 @@
+# Toàn văn + ảnh giáo trình: chỉ để trên máy, KHÔNG đưa lên GitHub (bản quyền)
+local/
+*.aux
+*.log
+*.out
+*.toc
+__pycache__/
