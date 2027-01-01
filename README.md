@@ -7,7 +7,8 @@ Web tự học môn Chủ nghĩa xã hội khoa học, soạn theo hướng dẫ
 | Chương | Trang giáo trình | Bài giảng | Trắc nghiệm | Đề tự luận | Video giải đề |
 |---|---|---|---|---|---|
 | 1. Nhập môn CNXHKH | 11–47 | 15 bài | 43 câu | 1 đề (10 điểm) | 7 video, 15 phút |
-| 2 – 7 | | chưa làm | | | |
+| 2. Sứ mệnh lịch sử của giai cấp công nhân | 48–79 | 15 bài | 45 câu | 1 đề (10 điểm) | 7 video, 14 phút |
+| 3 – 7 | | chưa làm | | | |
 
 ## Web có gì
 

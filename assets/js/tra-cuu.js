@@ -4,7 +4,8 @@
   const bo = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim();
   const TAT = { cnxhkh: "chu nghia xa hoi khoa hoc", cnxh: "chu nghia xa hoi", cntb: "chu nghia tu ban", gccn: "giai cap cong nhan", cncs: "chu nghia cong san", ktct: "kinh te chinh tri", cndv: "chu nghia duy vat", xhcn: "xa hoi chu nghia", tbcn: "tu ban chu nghia", llsx: "luc luong san xuat", qhsx: "quan he san xuat", engels: "angghen", marx: "mac", lenin: "lenin", logic: "logic" };
   const BO_QUA = new Set("neu trinh bay giai thich lam ro phan tich hay cua va la ve theo cho cac nhung mot trong voi the nao gi vi sao tai cau anh chi em ban duoc co khi den doi su viec nay do tu hoc mon".split(" "));
-  const mo = (s) => bo(s).split(" ").map((w) => TAT[w] || w).join(" ");
+  const mo = (s) => bo(s).replace(/\b(vi|tai) sao\b/g, "visao").split(" ") // “vì sao” giữ lại thành một từ: đề hỏi lý do khác đề hỏi khái niệm
+    .map((w) => TAT[w] || w).join(" ");
   // “chủ nghĩa xã hội khoa học” có ở hầu hết chủ đề nên không giúp phân biệt: bỏ khỏi câu hỏi khi còn từ khác
   const CHUNG = /\bchu nghia xa hoi khoa hoc\b/g;
   let kho = null;
